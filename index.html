@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript DOM & Event Practice – Part 11</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f5f5f5;
+      transition: background-color 0.3s ease;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .section {
+      margin-bottom: 30px;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border-left: 4px solid #007bff;
+      border-radius: 4px;
+    }
+
+    .section h2 {
+      color: #007bff;
+      margin-top: 0;
+    }
+
+    p {
+      margin: 10px 0;
+      line-height: 1.6;
+    }
+
+    #doubleClickPara {
+      cursor: pointer;
+      padding: 10px;
+      background-color: #e9ecef;
+      border-radius: 4px;
+      user-select: none;
+    }
+
+    #hoverBox {
+      width: 100%;
+      height: 100px;
+      background-color: white;
+      border: 2px solid #007bff;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      color: #333;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.3s ease;
+      margin: 10px 5px 10px 0;
+    }
+
+    button:hover:not(:disabled) {
+      background-color: #0056b3;
+    }
+
+    button:disabled {
+      background-color: #6c757d;
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    #keyCounterInput {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    h3 {
+      color: #333;
+      margin: 10px 0;
+    }
+
+    #emailError {
+      margin: 10px 0;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    #scrollProgress {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background-color: #007bff;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 4px;
+      font-weight: bold;
+      z-index: 1000;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: auto;
+      margin-right: 10px;
+      margin-top: 0;
+      cursor: pointer;
+    }
+
+    #charRemaining {
+      margin: 10px 0;
+      font-weight: bold;
+      color: black;
+      transition: color 0.3s ease;
+    }
+
+    #buttonContainer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    #buttonContainer button {
+      flex: 1;
+      min-width: 100px;
+      padding: 15px;
+      font-size: 16px;
+    }
+
+    body.dark-mode {
+      background-color: black;
+      color: white;
+    }
+
+    body.dark-mode .container {
+      background-color: #222;
+      color: white;
+    }
+
+    body.dark-mode .section {
+      background-color: #333;
+      color: white;
+    }
+
+    body.dark-mode h1,
+    body.dark-mode h2,
+    body.dark-mode h3 {
+      color: white;
+    }
+
+    body.dark-mode #doubleClickPara {
+      background-color: #444;
+      color: white;
+    }
+
+    body.dark-mode #hoverBox {
+      border-color: #007bff;
+      color: white;
+    }
+
+    body.dark-mode input,
+    body.dark-mode textarea {
+      background-color: #444;
+      color: white;
+      border-color: #555;
+    }
+
+    body.dark-mode #scrollProgress {
+      background-color: #007bff;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>JavaScript DOM & Event Practice – Part 11</h1>
+
+  <div id="scrollProgress">Scrolled: 0%</div>
+
+  <div class="container">
+    <!-- Q1 – Double Click Event -->
+    <div class="section">
+      <h2>Q1 – Double Click Event</h2>
+      <p>Double-click the text below to change its color to red.</p>
+      <p id="doubleClickPara">Double-click me to change my color!</p>
+    </div>
+
+    <!-- Q2 – Mouseover + Mouseout -->
+    <div class="section">
+      <h2>Q2 – Mouseover + Mouseout</h2>
+      <p>Hover over the box below to change its background color.</p>
+      <div id="hoverBox">Hover over me!</div>
+    </div>
+
+    <!-- Q3 – Keydown Counter -->
+    <div class="section">
+      <h2>Q3 – Keydown Counter</h2>
+      <p>Type in the input field below to count the number of keys you press.</p>
+      <input type="text" id="keyCounterInput" placeholder="Start typing...">
+      <h3 id="keyCount">Keys Pressed: 0</h3>
+    </div>
+
+    <!-- Q4 – Disable Button After Click -->
+    <div class="section">
+      <h2>Q4 – Disable Button After Click</h2>
+      <p>Click the button below. After the first click, it will be disabled.</p>
+      <button id="submitOnce">Submit</button>
+    </div>
+
+    <!-- Q5 – Scroll Progress Indicator -->
+    <div class="section">
+      <h2>Q5 – Scroll Progress Indicator</h2>
+      <p>Scroll down to see the progress indicator in the top-right corner of the page.</p>
+    </div>
+
+    <!-- Q6 – Email Validation -->
+    <div class="section">
+      <h2>Q6 – Email Validation</h2>
+      <p>Enter an email address and click submit. It will check for the "@" symbol.</p>
+      <input type="email" id="emailInput" placeholder="Enter your email...">
+      <button id="emailSubmit">Validate Email</button>
+      <p id="emailError"></p>
+    </div>
+
+    <!-- Q7 – Dark Mode Toggle -->
+    <div class="section">
+      <h2>Q7 – Dark Mode Toggle</h2>
+      <p>Click the button below to toggle dark mode on the entire page.</p>
+      <button id="darkModeToggle">Toggle Dark Mode</button>
+    </div>
+
+    <!-- Q8 – Character Limit Warning -->
+    <div class="section">
+      <h2>Q8 – Character Limit Warning</h2>
+      <p>Type in the textarea below. You can only write 100 characters. The counter will turn red when you have less than 10 characters remaining.</p>
+      <textarea id="limitedTextarea" placeholder="Type here (max 100 characters)..."></textarea>
+      <p id="charRemaining">Remaining: 100</p>
+    </div>
+
+    <!-- Q9 – Show/Hide Password -->
+    <div class="section">
+      <h2>Q9 – Show/Hide Password</h2>
+      <p>Enter a password and use the checkbox to show or hide it.</p>
+      <input type="password" id="passwordInput" placeholder="Enter your password...">
+      <label class="checkbox-label">
+        <input type="checkbox" id="showPassword">
+        Show Password
+      </label>
+    </div>
+
+    <!-- Q10 – Event Delegation -->
+    <div class="section">
+      <h2>Q10 – Event Delegation</h2>
+      <p>Click any button below. An alert will display which button you clicked.</p>
+      <div id="buttonContainer"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
